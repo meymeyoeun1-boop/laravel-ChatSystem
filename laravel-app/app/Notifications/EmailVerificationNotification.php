@@ -48,7 +48,7 @@ class EmailVerificationNotification extends Notification implements ShouldQueue
             ->line('This verification link will expire in 5 minutes.');
     }
 
-    protected function verificationURL($notifiable)
+    protected function verificationURL(object $notifiable)
     {
         return URL::temporarySignedRoute(
             'verify.email',
