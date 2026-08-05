@@ -11,7 +11,7 @@ services:
       - ./laravel-app:/var/www/html
       - laravel-data:/var/www/html/vendor
       - ./docker/laravel/entrypoint.development.sh:/usr/local/bin/entrypoint.development.sh
-      #- ./docker/laravel/supervisord.development.conf:/etc/supervisor/conf.d/supervisord.development.conf
+      - ./docker/laravel/supervisord.development.conf:/etc/supervisor/conf.d/supervisord.development.conf
 
     ports:
       - "8000:8000"
@@ -23,10 +23,10 @@ services:
     command: ["bash", "/usr/local/bin/entrypoint.development.sh"]
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/up"]
-      interval: 5s
-      timeout: 10s
+      interval: 10s
+      timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 40s
 
   vuejs-service:
     container_name: vuejs-container
@@ -70,9 +70,10 @@ services:
 
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
-      retries: 20
+      retries: 5
+      start_period: 40s
 
   phpmyadmin:
     image: phpmyadmin:5.2.2
