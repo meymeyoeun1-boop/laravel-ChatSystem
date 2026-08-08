@@ -1,5 +1,6 @@
 {
     "require": {
-        "laravel/socialite": "^5.29"
+        "laravel/socialite": "^5.29",
+        "intervention/image": "^4.2"
     }
 }

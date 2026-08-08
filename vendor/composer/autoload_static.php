@@ -79,6 +79,8 @@ class ComposerStaticInitac387afb8634e2a9b4b9e72c0664aef9
         ),
         'I' =>
         array (
+            'Intervention\\Image\\' => 19,
+            'Intervention\\Gif\\' => 17,
             'Illuminate\\Support\\' => 19,
             'Illuminate\\Session\\' => 19,
             'Illuminate\\Http\\' => 16,
@@ -233,6 +235,14 @@ class ComposerStaticInitac387afb8634e2a9b4b9e72c0664aef9
         'Laravel\\Socialite\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/socialite/src',
+        ),
+        'Intervention\\Image\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/intervention/image/src',
+        ),
+        'Intervention\\Gif\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/intervention/gif/src',
         ),
         'Illuminate\\Support\\' =>
         array (
