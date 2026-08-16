@@ -6,18 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\User\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Laravel\Socialite\Facades\Socialite; // 
+use Laravel\Socialite\Facades\Socialite;
 
 class GoogleOAuthController extends Controller
 {
-    public function googleOAuthRedirect(Request $request)
+    function googleOAuthRedirect(Request $request)
     {
         $callback_url = $request->query('callback_url', '');
 
-        /** @var \Laravel\Socialite\Two\AbstractProvider $driver */
-        $driver = Socialite::driver('google');
-
-        $redirectUrl = $driver
+        $redirectUrl = Socialite::driver('google')
             ->stateless()
             ->with(['state' => base64_encode($callback_url)])
             ->redirect()
@@ -26,13 +23,11 @@ class GoogleOAuthController extends Controller
         return response(['redirect_url' => $redirectUrl], 200);
     }
 
-    public function googleOAuthCallback(Request $request)
+    function googleOAuthCallback(Request $request)
     {
         $callback_url = base64_decode($request->query('state', ''));
         try {
-            /** @var \Laravel\Socialite\Two\AbstractProvider $driver */
-            $driver = Socialite::driver('google');
-            $googleUser = $driver->stateless()->user();
+            $googleUser = Socialite::driver('google')->stateless()->user();
         } catch (\Exception $e) {
             return redirect($callback_url . '?error=google_oauth_failed');
         }
@@ -44,18 +39,22 @@ class GoogleOAuthController extends Controller
             ]
         );
 
+        if ($user->status === 'DISABLED') {
+            return redirect($callback_url . '?error=account_disabled');
+        }
+
         $user->save();
 
         if (!$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
         }
 
-        $token = $user->createToken('auth_token', ['exchange-new-token'], now()->addMinutes(5))->plainTextToken;
+        $token = $user->createToken('auth_token', ['exchange-new-token'], now()->addMinute())->plainTextToken;
 
         return redirect($callback_url . '?token=' . urlencode($token));
     }
 
-    public function googleOAuthExchangeToken(Request $request)
+    function googleOAuthExchangeToken(Request $request)
     {
         $user = $request->user();
 

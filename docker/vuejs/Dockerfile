@@ -8,4 +8,8 @@ COPY vuejs-app /app
 
 RUN chmod +x /usr/local/bin/*.sh
 
+RUN npm install --force
+
+RUN npm install --legacy-peer-deps --force
+
 EXPOSE 5173
